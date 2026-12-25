@@ -18,7 +18,7 @@
 .placeholder {
     background: radial-gradient(
         circle at 75% 30%,
-        #0F613C,
+        #230942,
         #0D3B47 65%
     );
     border: 1px solid #28505C;
@@ -38,21 +38,21 @@
 
 /* Project filter buttons */
 button {
-    background: #0F613C;
+    background: 230942;
     color: #D5F5F4;
     border: 1px solid #28505C;
 }
 
 button:hover,
 button.active {
-    background: #0F613C;
+    background: #230942;
     border-color: #5EEAD4;
     color: #5EEAD4;
 }
 
 /* View project and GitHub buttons */
 .button {
-    background: linear-gradient(110deg, #5EEAD4, #0F613C);
+    background: linear-gradient(110deg, #5EEAD4, #230942);
     color: #082F38;
 }
 
@@ -68,7 +68,7 @@ button.active {
 
 /* Cards */
 .card {
-    background: #0F613C;
+    background: #230942;
     border-color: #28505C;
 }
 
