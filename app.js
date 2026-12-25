@@ -3,7 +3,25 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const put=(s,v)=>{const el=$(s);if(el)el.textContent=v||''};
 const html=(s,v)=>{const el=$(s);if(el)el.innerHTML=v};
 const safeUrl=u=>/^(https?:|mailto:|tel:)/.test(u||'')?u:'';
-function projectCard(p){return `<article class="project"><div class="cover"><div class="placeholder">${p.tools.slice(0,3).map(esc).join(' / ')}</div></div><div><span class="pill">${esc(p.category)}</span><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p><p>${p.tools.map(esc).join(' · ')}</p><a class="button" href="project.html?id=${encodeURIComponent(p.id)}">Read case study →</a> <a class="button" href="${esc(p.github)}">GitHub ↗</a></div></article>`}
+function projectCard(p) {
+    return `
+    <article class="project">
+        <div class="cover">
+            ${p.image
+                ? `<img src="${esc(p.image)}" alt="${esc(p.title)}">`
+                : `<div class="placeholder">${p.tools.slice(0,3).map(esc).join(' / ')}</div>`
+            }
+        </div>
+        <div>
+            <span class="pill">${esc(p.category)}</span>
+            <h3>${esc(p.title)}</h3>
+            <p>${esc(p.summary)}</p>
+            <p>${p.tools.map(esc).join(' · ')}</p>
+            <a class="button" href="project.html?id=${encodeURIComponent(p.id)}">Read case study →</a>
+            <a class="button" href="${esc(p.github)}">GitHub ↗</a>
+        </div>
+    </article>`;
+}
 if($('#name')){
  put('#name',PROFILE.name);put('#role',PROFILE.role);put('#status',PROFILE.status);put('#intro',PROFILE.intro);put('#aboutText',PROFILE.about);
  const photo=$('#photo');if(photo&&PROFILE.photo){photo.src=PROFILE.photo;photo.onload=()=>{$('#initials').style.display='none'};photo.onerror=()=>photo.style.display='none'}else if(photo){photo.style.display='none'}
