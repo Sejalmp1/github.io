@@ -5,7 +5,7 @@
 
 :root {
     --bg: #0A3440;
-    --panel: #062B36;
+    --panel: #031A21;
     --text: #F4F8FA;
     --muted: #A9C0C8;
     --accent: #5EEAD4;
@@ -18,7 +18,7 @@
 .placeholder {
     background: radial-gradient(
         circle at 75% 30%,
-        #155466,
+        #0F613C,
         #0D3B47 65%
     );
     border: 1px solid #28505C;
@@ -29,7 +29,7 @@
 .tag {
     background: #103F4B;
     border: 1px solid #28505C;
-    color: #A5F3FC;
+    color: #0F613C;
 }
 
 .placeholder small {
@@ -38,21 +38,21 @@
 
 /* Project filter buttons */
 button {
-    background: #0D3B47;
+    background: #0F613C;
     color: #D5F5F4;
     border: 1px solid #28505C;
 }
 
 button:hover,
 button.active {
-    background: #155466;
+    background: #0F613C;
     border-color: #5EEAD4;
     color: #5EEAD4;
 }
 
 /* View project and GitHub buttons */
 .button {
-    background: linear-gradient(110deg, #5EEAD4, #38BDF8);
+    background: linear-gradient(110deg, #5EEAD4, #0F613C);
     color: #082F38;
 }
 
@@ -68,7 +68,7 @@ button.active {
 
 /* Cards */
 .card {
-    background: #0D3B47;
+    background: #0F613C;
     border-color: #28505C;
 }
 
