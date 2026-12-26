@@ -243,12 +243,13 @@ if ($('#name')) {
 
     html('#contactLinks', `
         <form class="message-form" id="messageForm">
-
-            <h3>Let's connect</h3>
+          
+            <h3>Contact Me</h3>
 
             <p>
-                Have an opportunity or want to discuss data engineering?
-                Send me a message.
+                I'm currently exploring Data Engineering opportunities in Canada.
+    If you're hiring, know of a relevant opportunity, or would like to
+    connect about data engineering, I'd be happy to hear from you..
             </p>
 
             <label for="senderName">Your name</label>
