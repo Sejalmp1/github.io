@@ -170,3 +170,69 @@ footer {
     object-fit: cover;
     object-position: center;
 }
+
+
+/* Contact message box */
+
+.message-form {
+    max-width: 650px;
+    width: 100%;
+    margin: 30px auto;
+    padding: 35px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    background: #211827;
+    border: 1px solid #493044;
+    border-radius: 20px;
+}
+
+.message-form h3 {
+    font-size: 28px;
+    margin: 0;
+}
+
+.message-form p {
+    color: #C2B2BF;
+    margin-bottom: 15px;
+}
+
+.message-form label {
+    color: #FFF5FA;
+    font-size: 14px;
+}
+
+.message-form input,
+.message-form textarea {
+    width: 100%;
+    padding: 14px;
+    box-sizing: border-box;
+
+    background: #100D18;
+    color: #FFF5FA;
+    border: 1px solid #493044;
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.message-form input:focus,
+.message-form textarea:focus {
+    outline: none;
+    border-color: #E98CB6;
+}
+
+.message-form button {
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .message-form {
+        padding: 20px;
+    }
+}
