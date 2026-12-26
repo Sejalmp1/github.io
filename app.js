@@ -233,69 +233,128 @@ if ($('#name')) {
 
 
     // Contact links
+ 
+    // ==========================================
+    // CONTACT FORM
+    // ==========================================
 
-    
-html('#contactLinks', `
-    <form class="message-form" id="messageForm">
+    html('#contactLinks', `
+        <form class="message-form" id="messageForm">
 
-        <h3>Let's connect</h3>
-        <p>Have an opportunity or want to discuss data engineering? Send me a message.</p>
+            <h3>Let's connect</h3>
 
-        <label for="senderName">Your name</label>
-        <input
-            id="senderName"
-            type="text"
-            placeholder="Enter your name"
-            required
-        >
+            <p>
+                Have an opportunity or want to discuss data engineering?
+                Send me a message.
+            </p>
 
-        <label for="senderEmail">Your email</label>
-        <input
-            id="senderEmail"
-            type="email"
-            placeholder="Enter your email"
-            required
-        >
+            <label for="senderName">Your name</label>
+            <input
+                id="senderName"
+                type="text"
+                placeholder="Enter your name"
+                required
+            >
 
-        <label for="senderMessage">Your message</label>
-        <textarea
-            id="senderMessage"
-            rows="5"
-            placeholder="Write your message..."
-            required
-        ></textarea>
+            <label for="senderEmail">Your email</label>
+            <input
+                id="senderEmail"
+                type="email"
+                placeholder="Enter your email"
+                required
+            >
 
-        <button type="submit" class="button">
-            Send message →
-        </button>
+            <label for="senderMessage">Your message</label>
+            <textarea
+                id="senderMessage"
+                rows="5"
+                placeholder="Write your message..."
+                required
+            ></textarea>
 
-    </form>
-`);
+            <button type="submit" class="button" id="sendButton">
+                Send message →
+            </button>
 
-document.querySelector('#messageForm')
-    ?.addEventListener('submit', function(event) {
+            <p id="formStatus" role="status" aria-live="polite"></p>
 
-        event.preventDefault();
+        </form>
+    `);
 
-        const name = document.querySelector('#senderName').value;
-        const email = document.querySelector('#senderEmail').value;
-        const message = document.querySelector('#senderMessage').value;
 
-        const subject = encodeURIComponent(
-            'Portfolio message from ' + name
-        );
+    // Handle contact form submission
 
-        const body = encodeURIComponent(
-            'Name: ' + name +
-            '\nEmail: ' + email +
-            '\n\n' + message
-        );
+    document.querySelector('#messageForm')
+        ?.addEventListener('submit', async function(event) {
 
-        window.location.href =
-            'mailto:' + PROFILE.email +
-            '?subject=' + subject +
-            '&body=' + body;
-    });
+            event.preventDefault();
+
+            const name = $('#senderName').value.trim();
+            const email = $('#senderEmail').value.trim();
+            const message = $('#senderMessage').value.trim();
+
+            const sendButton = $('#sendButton');
+            const formStatus = $('#formStatus');
+
+            sendButton.disabled = true;
+            sendButton.textContent = 'Sending...';
+
+            formStatus.textContent = '';
+            formStatus.style.color = '';
+
+            try {
+
+                const response = await fetch(
+                    'https://portfolio-backend-7j3y.onrender.com/contact',
+                    {
+                        method: 'POST',
+
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+
+                        body: JSON.stringify({
+                            name: name,
+                            email: email,
+                            message: message
+                        })
+                    }
+                );
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        result.message || 'Unable to send your message.'
+                    );
+                }
+
+                formStatus.textContent =
+                    'Your message has been sent successfully! I will get back to you soon.';
+
+                formStatus.style.color = '#4ade80';
+
+                document.querySelector('#messageForm').reset();
+
+            } catch (error) {
+
+                console.error('Contact form error:', error);
+
+                formStatus.textContent =
+                    'Sorry, your message could not be sent. Please try again later.';
+
+                formStatus.style.color = '#f87171';
+
+            } finally {
+
+                sendButton.disabled = false;
+                sendButton.textContent = 'Send message →';
+
+            }
+
+        });
+
+ 
 
 
 
