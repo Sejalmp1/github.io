@@ -440,37 +440,51 @@ else if ($('#case')) {
     }
 
 }
-const typingElement = document.getElementById("typing-text");
 
-if (typingElement) {
-    const introText = "I build scalable data pipelines and transform complex data into meaningful insights. With hands-on experience in Azure, Databricks, Microsoft Fabric, PySpark and SQL, I develop reliable data solutions that support business decisions.";
+function startTypingWhenVisible(sectionId, textElementId, text, speed) {
+    const section = document.getElementById(sectionId);
+    const typingElement = document.getElementById(textElementId);
 
-    let charIndex = 0;
+    if (!section || !typingElement) return;
 
-    function typeEffect() {
-        if (charIndex < introText.length) {
-            typingElement.textContent += introText.charAt(charIndex);
-            charIndex++;
-            setTimeout(typeEffect, 35);
-        }
-    }
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                observer.unobserve(section);
 
-    const aboutTypingElement = document.getElementById("about-typing-text");
+                let charIndex = 0;
 
-if (aboutTypingElement) {
-    const aboutText = PROFILE.about;
-    let aboutCharIndex = 0;
+                function typeEffect() {
+                    if (charIndex < text.length) {
+                        typingElement.textContent += text.charAt(charIndex);
+                        charIndex++;
+                        setTimeout(typeEffect, speed);
+                    }
+                }
 
-    function typeAbout() {
-        if (aboutCharIndex < aboutText.length) {
-            aboutTypingElement.textContent += aboutText.charAt(aboutCharIndex);
-            aboutCharIndex++;
-            setTimeout(typeAbout, 25);
-        }
-    }
+                typeEffect();
+            }
+        });
+    }, {
+        threshold: 0.2
+    });
 
-    typeAbout();
+    observer.observe(section);
 }
 
-    typeEffect();
-}
+// INTRO: starts when Home section is visible
+startTypingWhenVisible(
+    "home",
+    "typing-text",
+    "I build scalable data pipelines and transform complex data into meaningful insights. With hands-on experience in Azure, Databricks, Microsoft Fabric, PySpark and SQL, I develop reliable data solutions that support business decisions.",
+    35
+);
+
+// ABOUT: starts when About section is visible
+startTypingWhenVisible(
+    "about",
+    "about-typing-text",
+    PROFILE.about,
+    25
+);
+
