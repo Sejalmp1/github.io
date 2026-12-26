@@ -100,7 +100,10 @@ if ($('#name')) {
     put('#name', PROFILE.name);
     put('#role', PROFILE.role);
     put('#status', PROFILE.status);
-    put('#intro', PROFILE.intro);
+    html('#intro', `
+    <span id="typing-text"></span>
+    <span class="typing-cursor">|</span>
+`);
     put('#aboutText', PROFILE.about);
 
 
@@ -432,4 +435,41 @@ else if ($('#case')) {
 
     }
 
+}
+const typingElement = document.getElementById("typing-text");
+
+if (typingElement) {
+    const phrases = [
+        "I build scalable data pipelines.",
+        "I transform data into insights.",
+        "I design Azure and Databricks solutions."
+    ];
+
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+
+    function typeEffect() {
+        const currentPhrase = phrases[phraseIndex];
+
+        typingElement.textContent = deleting
+            ? currentPhrase.substring(0, charIndex--)
+            : currentPhrase.substring(0, charIndex++);
+
+        let delay = deleting ? 45 : 85;
+
+        if (!deleting && charIndex > currentPhrase.length) {
+            deleting = true;
+            delay = 1500;
+        } else if (deleting && charIndex < 0) {
+            deleting = false;
+            charIndex = 0;
+            phraseIndex = (phraseIndex + 1) % phrases.length;
+            delay = 400;
+        }
+
+        setTimeout(typeEffect, delay);
+    }
+
+    typeEffect();
 }
