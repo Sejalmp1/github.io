@@ -40,21 +40,27 @@ const PROJECTS = [
         skills: ["Metadata-driven ETL", "Incremental ingestion", "Medallion architecture"],
         gallery: ["./manufacturing.png"]
     },
-    {
-        id: "musicstream",
-        title: "MusicStream Incremental Streaming ETL Lakehouse",
-        category: "Streaming Data Engineering",
-        summary: "An incremental streaming lakehouse project for music data processing.",
-        tools: ["Databricks", "PySpark", "Delta Lake", "Streaming"],
-        github: "https://github.com/Sejalmp1/MusicStream-Incremental-Streaming-ETL-Lakehouse",
-        process: [
-            "Ingest incoming music data.",
-            "Process incremental records using streaming ETL.",
-            "Organize data for downstream analytics."
-        ],
-        skills: ["Streaming ETL", "Incremental processing"],
-        gallery: []
-    },
+ 
+   {
+    id: "musicstream",
+    title: "MusicStream Batch ETL Lakehouse",
+    category: "Batch Data Engineering",
+    summary: "A batch data engineering project for processing music data and preparing it for downstream analytics.",
+    tools: ["Databricks", "PySpark", "Delta Lake"],
+    github: "https://github.com/Sejalmp1/MusicStream-Incremental-Streaming-ETL-Lakehouse",
+    process: [
+        "Ingest music data from source datasets.",
+        "Process and transform music records using batch ETL.",
+        "Organize transformed data for downstream analytics."
+    ],
+    skills: [
+        "Batch ETL",
+        "Data transformation",
+        "Lakehouse architecture"
+    ],
+    gallery: ["/musicstream-batch-etl.png"]
+   },
+
     {
         id: "azure-medallion",
         title: "Azure Data Pipeline with Medallion Architecture",
@@ -68,7 +74,7 @@ const PROJECTS = [
             "Prepare curated Gold datasets for reporting."
         ],
         skills: ["Azure", "ETL", "Medallion architecture"],
-        gallery: []
+        gallery: ["/azure-medallion-pipeline.png"]
     }
 ];
 
