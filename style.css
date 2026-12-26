@@ -142,16 +142,6 @@ a:hover {
 
 
 
-.project .cover {
-    overflow: hidden;
-}
-
-.project .cover img {
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: cover;
-}
 
 
 
@@ -166,4 +156,17 @@ footer {
         transition: none;
         transform: none;
     }
+}
+
+.project .cover {
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.project .cover img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
 }
