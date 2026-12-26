@@ -1,40 +1,330 @@
-const $=s=>document.querySelector(s);
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const put=(s,v)=>{const el=$(s);if(el)el.textContent=v||''};
-const html=(s,v)=>{const el=$(s);if(el)el.innerHTML=v};
-const safeUrl=u=>/^(https?:|mailto:|tel:)/.test(u||'')?u:'';
+
+const $ = s => document.querySelector(s);
+
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+}[c]));
+
+const put = (s, v) => {
+    const el = $(s);
+    if (el) el.textContent = v || '';
+};
+
+const html = (s, v) => {
+    const el = $(s);
+    if (el) el.innerHTML = v;
+};
+
+const safeUrl = u =>
+    /^(https?:|mailto:|tel:)/.test(u || '') ? u : '';
+
+
+// ==========================================
+// PROJECT CARD
+// ==========================================
+
 function projectCard(p) {
+
+    const projectImage = p.gallery?.[0] || p.image;
+
+    const imageContent = projectImage
+        ? `
+            <img
+                src="${esc(projectImage)}"
+                alt="${esc(p.title)}"
+                loading="lazy"
+            >
+          `
+        : `
+            <div class="placeholder">
+                ${p.tools.slice(0, 3).map(esc).join(' / ')}
+            </div>
+          `;
+
     return `
-    <article class="project">
-        <div class="cover">
-            ${p.image
-                ? `<img src="${esc(p.image)}" alt="${esc(p.title)}">`
-                : `<div class="placeholder">${p.tools.slice(0,3).map(esc).join(' / ')}</div>`
-            }
-        </div>
-        <div>
-            <span class="pill">${esc(p.category)}</span>
-            <h3>${esc(p.title)}</h3>
-            <p>${esc(p.summary)}</p>
-            <p>${p.tools.map(esc).join(' · ')}</p>
-            <a class="button" href="project.html?id=${encodeURIComponent(p.id)}">Read case study →</a>
-            <a class="button" href="${esc(p.github)}">GitHub ↗</a>
-        </div>
-    </article>`;
+        <article class="project">
+
+            <div class="cover">
+                ${imageContent}
+            </div>
+
+            <div class="project-content">
+
+                <span class="pill">
+                    ${esc(p.category)}
+                </span>
+
+                <h3>${esc(p.title)}</h3>
+
+                <p>${esc(p.summary)}</p>
+
+                <p class="project-tools">
+                    ${p.tools.map(esc).join(' · ')}
+                </p>
+
+                <div class="project-buttons">
+
+                    <a class="button"
+                       href="project.html?id=${encodeURIComponent(p.id)}">
+                        Read case study →
+                    </a>
+
+                    <a class="button"
+                       href="${esc(safeUrl(p.github))}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        GitHub ↗
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+    `;
 }
-if($('#name')){
- put('#name',PROFILE.name);put('#role',PROFILE.role);put('#status',PROFILE.status);put('#intro',PROFILE.intro);put('#aboutText',PROFILE.about);
- const photo=$('#photo');if(photo&&PROFILE.photo){photo.src=PROFILE.photo;photo.onload=()=>{$('#initials').style.display='none'};photo.onerror=()=>photo.style.display='none'}else if(photo){photo.style.display='none'}
- html('#stats',STATS.map(([n,t])=>`<div><strong>${esc(n)}</strong><small>${esc(t)}</small></div>`).join(''));
- function render(f){html('#projectList',PROJECTS.filter(p=>f==='All'||p.tools.includes(f)).map(projectCard).join(''));document.querySelectorAll('#filters button').forEach(b=>b.classList.toggle('active',b.textContent===f))}
- html('#filters',['All',...new Set(PROJECTS.flatMap(p=>p.tools))].map(t=>`<button>${esc(t)}</button>`).join(''));
- document.querySelectorAll('#filters button').forEach(b=>b.onclick=()=>render(b.textContent));render('All');
- html('#skillList',SKILLS.map(s=>`<div class="card"><h3>${esc(s.title)}</h3><p>${s.items.map(esc).join(' · ')}</p></div>`).join(''));
- html('#certList',CERTIFICATIONS.map(c=>`<div class="card"><h3>${esc(c.name)}</h3><p>${esc(c.issuer)} ${esc(c.code)}</p><a href="${esc(c.link)}">Verify credential →</a></div>`).join(''));
- html('#experienceList',EXPERIENCE.map(e=>`<div class="card"><small>${esc(e.date)}</small><h3>${esc(e.title)}</h3><p>${esc(e.org)}</p><p>${esc(e.description)}</p></div>`).join(''));
- html('#contactLinks',[['Email','mailto:'+PROFILE.email],['LinkedIn',PROFILE.linkedin],['GitHub',PROFILE.github]].map(([t,u])=>`<a class="button" href="${esc(u)}">${t}</a>`).join(''));
- if($('#menu'))$('#menu').onclick=()=>$('#navlinks').classList.toggle('open');
-}else if($('#case')){
- const p=PROJECTS.find(x=>x.id===new URLSearchParams(location.search).get('id'));
- if(!p)put('#case','Project not found.');else html('#case',`<h1>${esc(p.title)}</h1><p>${esc(p.summary)}</p>`+[['Business problem',p.problem],['Approach',p.process],['Skills',p.skills]].filter(x=>x[1]).map(([t,v])=>`<section><h2>${t}</h2>${Array.isArray(v)?'<ul>'+v.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':`<p>${esc(v)}</p>`}</section>`).join('')+`<a class="button" href="${esc(p.github)}">View code on GitHub</a>`);
+
+
+// ==========================================
+// HOME PAGE
+// ==========================================
+
+if ($('#name')) {
+
+    // Profile information
+
+    put('#name', PROFILE.name);
+    put('#role', PROFILE.role);
+    put('#status', PROFILE.status);
+    put('#intro', PROFILE.intro);
+    put('#aboutText', PROFILE.about);
+
+
+    // Profile photo
+
+    const photo = $('#photo');
+
+    if (photo && PROFILE.photo) {
+
+        photo.src = PROFILE.photo;
+
+        photo.onload = () => {
+            const initials = $('#initials');
+            if (initials) initials.style.display = 'none';
+        };
+
+        photo.onerror = () => {
+            photo.style.display = 'none';
+        };
+
+    } else if (photo) {
+
+        photo.style.display = 'none';
+
+    }
+
+
+    // Statistics
+
+    html(
+        '#stats',
+        STATS.map(([n, t]) => `
+            <div>
+                <strong>${esc(n)}</strong>
+                <small>${esc(t)}</small>
+            </div>
+        `).join('')
+    );
+
+
+    // Project filters and rendering
+
+    function render(filter) {
+
+        const filteredProjects = PROJECTS.filter(p =>
+            filter === 'All' || p.tools.includes(filter)
+        );
+
+        html(
+            '#projectList',
+            filteredProjects.map(projectCard).join('')
+        );
+
+        document.querySelectorAll('#filters button')
+            .forEach(button => {
+                button.classList.toggle(
+                    'active',
+                    button.textContent === filter
+                );
+            });
+    }
+
+
+    // Generate filters
+
+    const filters = [
+        'All',
+        ...new Set(PROJECTS.flatMap(p => p.tools))
+    ];
+
+    html(
+        '#filters',
+        filters.map(t => `
+            <button type="button">${esc(t)}</button>
+        `).join('')
+    );
+
+    document.querySelectorAll('#filters button')
+        .forEach(button => {
+            button.onclick = () => render(button.textContent);
+        });
+
+    render('All');
+
+
+    // Skills
+
+    html(
+        '#skillList',
+        SKILLS.map(s => `
+            <div class="card">
+                <h3>${esc(s.title)}</h3>
+                <p>${s.items.map(esc).join(' · ')}</p>
+            </div>
+        `).join('')
+    );
+
+
+    // Certifications
+
+    html(
+        '#certList',
+        CERTIFICATIONS.map(c => `
+            <div class="card">
+                <h3>${esc(c.name)}</h3>
+                <p>${esc(c.issuer)} ${esc(c.code)}</p>
+                <a href="${esc(safeUrl(c.link))}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Verify credential →
+                </a>
+            </div>
+        `).join('')
+    );
+
+
+    // Experience
+
+    html(
+        '#experienceList',
+        EXPERIENCE.map(e => `
+            <div class="card">
+                <small>${esc(e.date)}</small>
+                <h3>${esc(e.title)}</h3>
+                <p>${esc(e.org)}</p>
+                <p>${esc(e.description)}</p>
+            </div>
+        `).join('')
+    );
+
+
+    // Contact links
+
+    const contactLinks = [
+        ['Email', 'mailto:' + PROFILE.email],
+        ['LinkedIn', PROFILE.linkedin],
+        ['GitHub', PROFILE.github]
+    ];
+
+    html(
+        '#contactLinks',
+        contactLinks.map(([title, url]) => `
+            <a class="button"
+               href="${esc(safeUrl(url))}"
+               target="${url.startsWith('mailto:') ? '_self' : '_blank'}"
+               rel="noopener noreferrer">
+                ${esc(title)}
+            </a>
+        `).join('')
+    );
+
+
+    // Mobile navigation
+
+    if ($('#menu')) {
+        $('#menu').onclick = () => {
+            $('#navlinks')?.classList.toggle('open');
+        };
+    }
+
+}
+
+
+// ==========================================
+// INDIVIDUAL PROJECT CASE STUDY PAGE
+// ==========================================
+
+else if ($('#case')) {
+
+    const params = new URLSearchParams(location.search);
+
+    const projectId = params.get('id');
+
+    const p = PROJECTS.find(x => x.id === projectId);
+
+
+    if (!p) {
+
+        put('#case', 'Project not found.');
+
+    } else {
+
+        const sections = [
+            ['Business problem', p.problem],
+            ['Approach', p.process],
+            ['Skills', p.skills]
+        ];
+
+        const caseContent = `
+            <h1>${esc(p.title)}</h1>
+
+            <p>${esc(p.summary)}</p>
+
+            ${sections
+                .filter(section => section[1])
+                .map(([title, content]) => `
+                    <section>
+                        <h2>${esc(title)}</h2>
+
+                        ${
+                            Array.isArray(content)
+                                ? `
+                                    <ul>
+                                        ${content.map(item => `
+                                            <li>${esc(item)}</li>
+                                        `).join('')}
+                                    </ul>
+                                  `
+                                : `<p>${esc(content)}</p>`
+                        }
+
+                    </section>
+                `).join('')}
+
+            <a class="button"
+               href="${esc(safeUrl(p.github))}"
+               target="_blank"
+               rel="noopener noreferrer">
+                View code on GitHub
+            </a>
+        `;
+
+        html('#case', caseContent);
+
+    }
+
 }
