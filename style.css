@@ -236,3 +236,25 @@ footer {
         padding: 20px;
     }
 }
+.hire-button {
+    border: 1px solid #c084fc;
+    background: transparent;
+    color: #c084fc;
+    margin-left: 10px;
+}
+
+.hire-button:hover {
+    background: #c084fc;
+    color: white;
+}
+
+.typing-cursor {
+    color: #c084fc;
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
