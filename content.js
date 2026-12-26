@@ -2,8 +2,7 @@ const PROFILE = {
  name:Hello, I'm 'Sejal Patil', role:'Data Engineer', status:'AZURE • DATABRICKS • MICROSOFT FABRIC',
  intro:'I build data pipelines and lakehouse solutions using Azure, Databricks, Microsoft Fabric, PySpark and SQL. My work includes ingesting data from APIs, SQL server and ERP systems, handling incremental loads with Delta Lake, and modeling fact and dimension tables for reporting. I also build data quality and reconciliation checks, automate deployments with CI/CD, and secure access to the data.',
  about:'I build data platforms that turn messy, high-volume data into information people can trust. Over the past 4+ years, I've worked with insurance, automotive and manufacturing data, building Lakehouse solutions with Azure, Databricks and Microsoft Fabric.
-
-My work covers the whole journey: ingesting data from APIs, databases and real-time streams, transforming it with PySpark and Delta Lake, and modeling it for reporting in Power BI. I care about data quality, governance and pipelines that are easy to maintain, with incremental loads, automated checks and CI/CD built in.',
+ My work covers the whole journey: ingesting data from APIs, databases and real-time streams, transforming it with PySpark and Delta Lake, and modeling it for reporting in Power BI. I care about data quality, governance and pipelines that are easy to maintain, with incremental loads, automated checks and CI/CD built in.',
  photo:'/image.jpeg', email:'patilsejal1706@gmail.com', linkedin:'https://www.linkedin.com/in/sejal-patill/', github:'https://github.com/Sejalmp1'
 };
 const STATS=[['4+','Years of experience'],['3','Featured projects'],['4','Certifications']];
