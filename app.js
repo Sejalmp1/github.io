@@ -234,23 +234,69 @@ if ($('#name')) {
 
     // Contact links
 
-    const contactLinks = [
-        ['Email', 'mailto:' + PROFILE.email],
-        ['LinkedIn', PROFILE.linkedin],
-        ['GitHub', PROFILE.github]
-    ];
+    
+html('#contactLinks', `
+    <form class="message-form" id="messageForm">
 
-    html(
-        '#contactLinks',
-        contactLinks.map(([title, url]) => `
-            <a class="button"
-               href="${esc(safeUrl(url))}"
-               target="${url.startsWith('mailto:') ? '_self' : '_blank'}"
-               rel="noopener noreferrer">
-                ${esc(title)}
-            </a>
-        `).join('')
-    );
+        <h3>Let's connect</h3>
+        <p>Have an opportunity or want to discuss data engineering? Send me a message.</p>
+
+        <label for="senderName">Your name</label>
+        <input
+            id="senderName"
+            type="text"
+            placeholder="Enter your name"
+            required
+        >
+
+        <label for="senderEmail">Your email</label>
+        <input
+            id="senderEmail"
+            type="email"
+            placeholder="Enter your email"
+            required
+        >
+
+        <label for="senderMessage">Your message</label>
+        <textarea
+            id="senderMessage"
+            rows="5"
+            placeholder="Write your message..."
+            required
+        ></textarea>
+
+        <button type="submit" class="button">
+            Send message →
+        </button>
+
+    </form>
+`);
+
+document.querySelector('#messageForm')
+    ?.addEventListener('submit', function(event) {
+
+        event.preventDefault();
+
+        const name = document.querySelector('#senderName').value;
+        const email = document.querySelector('#senderEmail').value;
+        const message = document.querySelector('#senderMessage').value;
+
+        const subject = encodeURIComponent(
+            'Portfolio message from ' + name
+        );
+
+        const body = encodeURIComponent(
+            'Name: ' + name +
+            '\nEmail: ' + email +
+            '\n\n' + message
+        );
+
+        window.location.href =
+            'mailto:' + PROFILE.email +
+            '?subject=' + subject +
+            '&body=' + body;
+    });
+
 
 
     // Mobile navigation
