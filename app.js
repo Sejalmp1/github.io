@@ -440,36 +440,16 @@ else if ($('#case')) {
 const typingElement = document.getElementById("typing-text");
 
 if (typingElement) {
-    const phrases = [
-        "I build scalable data pipelines.",
-        "I transform data into insights.",
-        "I design Azure and Databricks solutions."
-    ];
+    const introText = "I build scalable data pipelines and transform complex data into meaningful insights. With hands-on experience in Azure, Databricks, Microsoft Fabric, PySpark and SQL, I develop reliable data solutions that support business decisions.";
 
-    let phraseIndex = 0;
     let charIndex = 0;
-    let deleting = false;
 
     function typeEffect() {
-        const currentPhrase = phrases[phraseIndex];
-
-        typingElement.textContent = deleting
-            ? currentPhrase.substring(0, charIndex--)
-            : currentPhrase.substring(0, charIndex++);
-
-        let delay = deleting ? 45 : 85;
-
-        if (!deleting && charIndex > currentPhrase.length) {
-            deleting = true;
-            delay = 1500;
-        } else if (deleting && charIndex < 0) {
-            deleting = false;
-            charIndex = 0;
-            phraseIndex = (phraseIndex + 1) % phrases.length;
-            delay = 400;
+        if (charIndex < introText.length) {
+            typingElement.textContent += introText.charAt(charIndex);
+            charIndex++;
+            setTimeout(typeEffect, 35);
         }
-
-        setTimeout(typeEffect, delay);
     }
 
     typeEffect();
