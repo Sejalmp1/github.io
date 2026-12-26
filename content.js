@@ -58,7 +58,7 @@ const PROJECTS = [
         "Data transformation",
         "Lakehouse architecture"
     ],
-    gallery: ["/musicstream-batch-etl.png"]
+    gallery: ["./musicstream-batch-etl.png"]
    },
 
     {
@@ -74,7 +74,7 @@ const PROJECTS = [
             "Prepare curated Gold datasets for reporting."
         ],
         skills: ["Azure", "ETL", "Medallion architecture"],
-        gallery: ["/azure-medallion-pipeline.png"]
+        gallery: ["./azure-medallion-pipeline.png"]
     }
 ];
 
