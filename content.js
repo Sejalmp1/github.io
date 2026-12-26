@@ -1,5 +1,5 @@
 
-const PROFILE = {Hello, I'm
+const PROFILE = {
     name: "Sejal Patil",
     role: "Data Engineer",
     status: "AZURE • DATABRICKS • MICROSOFT FABRIC",
