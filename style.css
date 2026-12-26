@@ -432,7 +432,8 @@ button.active,
     margin-bottom: 30px;
 }
 
-/* Wide video below the About paragraph */
+
+/* Video blends into the portfolio background */
 
 #about .pipeline-video {
     width: 100%;
@@ -441,10 +442,10 @@ button.active,
     height: auto;
     margin: 10px auto 0;
     overflow: hidden;
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    background: #080d19;
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
 }
 
 #about .pipeline-video video {
@@ -453,6 +454,7 @@ button.active,
     display: block;
     object-fit: contain;
     object-position: center;
+    mix-blend-mode: lighten;
 }
 
 
