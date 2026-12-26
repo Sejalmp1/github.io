@@ -280,3 +280,20 @@ footer {
     color: #291322;
     transform: translateY(-3px);
 }
+
+.pipeline-video {
+    width: 100%;
+    max-width: 850px;
+    margin: 30px auto;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #101827;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+.pipeline-video video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+}
