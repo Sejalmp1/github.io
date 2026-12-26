@@ -150,7 +150,7 @@ li {
     grid-template-columns: 1.6fr 1fr;
     gap: 48px;
     align-items: center;
-    min-height: 80vh;
+    min-height: 65vh;
 }
 
 .hero h2 {
@@ -293,7 +293,17 @@ button.active,
     grid-template-columns: 1fr 1fr;
     gap: 35px;
     align-items: center;
-    margin: 40px 0;
+    margin: 30px 0;
+    padding: 24px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project:hover {
+    border-color: var(--accent);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
 }
 
 .project:nth-child(even) .cover {
@@ -686,8 +696,8 @@ footer {
 main > section {
     margin-top: 0;
     margin-bottom: 0;
-    padding-top: 60px;
-    padding-bottom: 60px;
+    padding-top: 45px;
+    padding-bottom: 45px;
 }
 
 /* Keep the hero section balanced */
@@ -697,57 +707,10 @@ main > section {
 }
 
 
-/* =====================================
-   AUTOMATIC PROJECT CARDS
-===================================== */
-
-#projectList {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 22px;
-    width: 100%;
-    margin-top: 28px;
-}
-
-/* Every direct project item gets a card */
-#projectList > * {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 24px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
-    transition: transform 0.25s ease, border-color 0.25s ease,
-                box-shadow 0.25s ease;
-}
-
-/* Subtle hover effect */
-#projectList > *:hover {
-    transform: translateY(-5px);
-    border-color: var(--accent);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
-}
 
 
-/* =====================================
-   MOBILE ADJUSTMENTS
-===================================== */
 
-@media (max-width: 700px) {
-    main > section {
-        padding-top: 42px;
-        padding-bottom: 42px;
-    }
 
-    #home {
-        padding-top: 60px;
-    }
 
-    #projectList {
-        grid-template-columns: 1fr;
-        gap: 16px;
-    }
 
-    #projectList > * {
-        padding: 20px;
-    }
-}
+   
