@@ -104,7 +104,10 @@ if ($('#name')) {
     <span id="typing-text"></span>
     <span class="typing-cursor">|</span>
 `);
-    put('#aboutText', PROFILE.about);
+    html('#aboutText', `
+    <span id="about-typing-text"></span>
+    <span class="typing-cursor">|</span>
+`);
 
 
     // Profile photo
@@ -451,6 +454,23 @@ if (typingElement) {
             setTimeout(typeEffect, 35);
         }
     }
+
+    const aboutTypingElement = document.getElementById("about-typing-text");
+
+if (aboutTypingElement) {
+    const aboutText = PROFILE.about;
+    let aboutCharIndex = 0;
+
+    function typeAbout() {
+        if (aboutCharIndex < aboutText.length) {
+            aboutTypingElement.textContent += aboutText.charAt(aboutCharIndex);
+            aboutCharIndex++;
+            setTimeout(typeAbout, 25);
+        }
+    }
+
+    typeAbout();
+}
 
     typeEffect();
 }
