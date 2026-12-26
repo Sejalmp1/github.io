@@ -286,15 +286,10 @@ footer {
    ABOUT SECTION - TWO COLUMN LAYOUT
 ===================================== */
 
-
-/* =====================================
-   ABOUT SECTION - TWO COLUMN LAYOUT
-===================================== */
-
 .about-layout {
     display: grid;
-    grid-template-columns: 1fr 0.85fr;
-    gap: 40px;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
     align-items: center;
     margin-top: 30px;
 }
@@ -303,22 +298,17 @@ footer {
     min-width: 0;
 }
 
-/* Vertical pipeline video */
-
 .pipeline-video {
     width: 100%;
-    max-width: 440px;
-    height: 540px;
+    max-width: 620px;
+    aspect-ratio: 16 / 9;
+    height: auto;
     margin: 0 auto;
     overflow: hidden;
     border: 1px solid var(--line);
-    border-radius: 18px;
-    background: #100D18;
+    border-radius: 16px;
+    background: #080d19;
     box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
 
 .pipeline-video video {
@@ -329,8 +319,6 @@ footer {
     object-position: center;
 }
 
-/* Mobile layout */
-
 @media (max-width: 768px) {
     .about-layout {
         grid-template-columns: 1fr;
@@ -338,9 +326,6 @@ footer {
     }
 
     .pipeline-video {
-        max-width: 440px;
-        height: 500px;
-        width: 100%;
+        max-width: 100%;
     }
 }
-
